@@ -1,0 +1,81 @@
+from pathlib import Path
+p=Path("/mnt/data")
+p.mkdir(exist_ok=True)
+html=r'''<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b1020">
+<title>Football Quiz Games</title>
+<style>
+:root{--bg:#f4f7fc;--surface:#fff;--text:#111827;--muted:#667085;--line:#e5eaf2;--blue:#2563eb;--blue2:#4f8cff;--shadow:0 18px 50px rgba(22,34,66,.10)}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--text);transition:.25s}
+body.dark{--bg:#080d18;--surface:#111a2b;--text:#f4f7ff;--muted:#a4b0c5;--line:#243148;--shadow:0 18px 50px rgba(0,0,0,.35)}
+a{color:inherit;text-decoration:none}.wrap{max-width:1160px;margin:auto;padding:0 26px}
+header{padding:22px 0}.nav{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:850;letter-spacing:-.5px}.logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,#2563eb,#7c3aed);display:grid;place-items:center;color:white;font-size:23px;box-shadow:0 8px 22px #2563eb44}
+.navright{display:flex;align-items:center;gap:12px}.pill{border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:999px;padding:10px 15px;font-weight:700;cursor:pointer}
+.hero{text-align:center;padding:76px 0 52px;position:relative;overflow:hidden}.eyebrow{display:inline-flex;gap:8px;align-items:center;padding:8px 13px;border:1px solid var(--line);background:var(--surface);border-radius:999px;color:var(--muted);font-size:13px;font-weight:750}
+h1{font-size:clamp(42px,7vw,76px);letter-spacing:-3px;line-height:1.02;margin:23px 0 18px;font-weight:900}.gradient{background:linear-gradient(90deg,#2563eb,#7c3aed 60%,#06b6d4);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{max-width:680px;margin:0 auto;color:var(--muted);font-size:18px;line-height:1.7}.hero .sub{margin-top:22px;font-size:13px;letter-spacing:1.4px;text-transform:uppercase;font-weight:800}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;padding:22px 0 70px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:25px;padding:28px;box-shadow:var(--shadow);position:relative;overflow:hidden;transition:transform .2s,border-color .2s}.card:hover{transform:translateY(-7px);border-color:#9bbcff}.card:before{content:"";position:absolute;width:180px;height:180px;border-radius:50%;right:-90px;top:-100px;background:linear-gradient(135deg,#2563eb22,#7c3aed11)}
+.iconbox{height:64px;width:64px;border-radius:19px;display:grid;place-items:center;font-size:30px;margin-bottom:22px}.win{background:#e8f1ff}.android{background:#e7f8ed}.web{background:#f1eaff}
+.card h2{font-size:24px;margin:0 0 10px;letter-spacing:-.6px}.card p{color:var(--muted);line-height:1.65;min-height:54px;margin:0 0 22px}.meta{display:flex;align-items:center;justify-content:space-between;color:var(--muted);font-size:12px;margin-bottom:18px}.tag{padding:6px 9px;border-radius:8px;background:var(--bg);font-weight:800}
+.cta{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;padding:15px 18px;border:0;border-radius:13px;background:linear-gradient(100deg,var(--blue),var(--blue2));color:white;font-weight:850;font-size:15px;cursor:pointer;box-shadow:0 10px 22px #2563eb30;transition:.2s}.cta:hover{filter:brightness(1.08);transform:translateY(-1px)}.cta.disabled{opacity:.65;box-shadow:none}
+.note{border:1px dashed var(--line);border-radius:18px;padding:20px 24px;color:var(--muted);display:flex;gap:14px;align-items:flex-start;margin-bottom:58px;background:var(--surface)}.note strong{color:var(--text);display:block;margin-bottom:4px}
+footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-size:13px}.foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media(max-width:850px){.cards{grid-template-columns:1fr;max-width:560px;margin:auto}.hero{padding-top:50px}.card p{min-height:0}h1{letter-spacing:-1.8px}.note{margin-bottom:40px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+<a class="brand" href="#"><span class="logo">⚽</span><span>Football <span class="gradient">Quiz Games</span></span></a>
+<div class="navright"><button class="pill" id="theme" aria-label="Toggle light and dark mode">☾ <span id="themeLabel">Dark mode</span></button></div>
+</div></header>
+<main class="wrap">
+<section class="hero">
+<div class="eyebrow">🏆 &nbsp; YOUR NEXT FOOTBALL CHALLENGE</div>
+<h1>Play smart.<br><span class="gradient">Think like a legend.</span></h1>
+<p>Bring your football knowledge to the pitch. Choose your platform and get ready to test your skills with Football Quiz Games.</p>
+<div class="sub">Choose your experience</div>
+</section>
+<section class="cards" aria-label="Download and play options">
+<article class="card">
+<div class="iconbox win">🖥️</div><h2>Windows</h2>
+<p>Enjoy the full quiz experience on your Windows PC. Download the desktop installer and jump straight into the game.</p>
+<div class="meta"><span>DESKTOP EDITION</span><span class="tag">.EXE</span></div>
+<a class="cta disabled" href="#" data-file="windows" aria-label="Download for Windows">↓ &nbsp; Download for Windows</a>
+</article>
+<article class="card">
+<div class="iconbox android">📱</div><h2>Android</h2>
+<p>Take the challenge wherever you go. Install Football Quiz Games on your Android phone or tablet.</p>
+<div class="meta"><span>MOBILE EDITION</span><span class="tag">.APK</span></div>
+<a class="cta disabled" href="#" data-file="android" aria-label="Download for Android">↓ &nbsp; Download for Android</a>
+</article>
+<article class="card">
+<div class="iconbox web">🌐</div><h2>Play on the Web</h2>
+<p>No installation needed. Open the online version and start playing right from your browser.</p>
+<div class="meta"><span>BROWSER EDITION</span><span class="tag">ONLINE</span></div>
+<a class="cta" href="#" id="website">↗ &nbsp; View Website</a>
+</article>
+</section>
+<div class="note"><span>ℹ️</span><div><strong>Downloads coming soon</strong>Windows and Android buttons will automatically start downloading once you add your official EXE and APK file links. The website button needs your game URL.</div></div>
+</main>
+<footer><div class="wrap foot"><span>© <span id="year"></span> Football Quiz Games. Made for football fans.</span><span>Kick off your knowledge.</span></div></footer>
+<script>
+const body=document.body,themeBtn=document.getElementById('theme'),label=document.getElementById('themeLabel');
+function setTheme(dark){body.classList.toggle('dark',dark);themeBtn.innerHTML=(dark?'☀':'☾')+' <span id="themeLabel">'+(dark?'Light mode':'Dark mode')+'</span>';localStorage.setItem('fqg-theme',dark?'dark':'light')}
+setTheme(localStorage.getItem('fqg-theme')==='dark');themeBtn.addEventListener('click',()=>setTheme(!body.classList.contains('dark')));
+document.getElementById('year').textContent=new Date().getFullYear();
+// Replace these placeholders with direct URLs to your hosted installer files and live game website.
+const DOWNLOADS={windows:'',android:''}, WEBSITE_URL='https://aliwaelo.github.io/FootballQuizgames/';
+document.querySelectorAll('[data-file]').forEach(a=>{const url=DOWNLOADS[a.dataset.file];if(url){a.href=url;a.download='';a.classList.remove('disabled')}else a.addEventListener('click',e=>{e.preventDefault();alert('The download link has not been configured yet. Add your hosted EXE/APK URL in the DOWNLOADS settings in this page.');})});
+const website=document.getElementById('website');if(WEBSITE_URL)website.href=WEBSITE_URL;else website.addEventListener('click',e=>{e.preventDefault();alert('Add your game website URL in the WEBSITE_URL setting in this page.');});
+</script>
+</body></html>'''
+path=p/'football-quiz-games.html'
+path.write_text(html,encoding='utf-8')
+print(path, path.stat().st_size)
